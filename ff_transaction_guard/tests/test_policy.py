@@ -32,6 +32,16 @@ class TestPolicy(TransactionCase):
         })
         self.assertTrue(order._ff_guard_applicable())
 
+    def test_sales_and_purchase_limits_are_separate(self):
+        company = self.env.company
+        company.ff_guard_enabled = True
+        company.ff_guard_limit = 1000
+        company.ff_guard_purchase_limit = 2000
+        sale = self.env['sale.order'].new({'company_id': company.id, 'state': 'draft'})
+        purchase = self.env['purchase.order'].new({'company_id': company.id, 'state': 'draft'})
+        self.assertEqual(sale._ff_guard_amount_limit(), 1000)
+        self.assertEqual(purchase._ff_guard_amount_limit(), 2000)
+
     def test_quantity_typo(self):
         self.assertEqual(anomaly(1000, [90, 100, 100, 110, 105]), (100, 5))
     def test_price_typo(self):

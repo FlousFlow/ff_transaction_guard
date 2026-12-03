@@ -12,8 +12,8 @@ require an external service.
 - Detects unusual positive quantities and net unit prices using a rolling
   historical median for the same company, product, currency, and unit of
   measure.
-- Applies a company-currency approval limit to sales, purchase, and invoice
-  totals.
+- Applies separate company-currency approval limits to sales/customer invoices
+  and purchases/vendor bills.
 - Creates an approval snapshot so changes to a document or policy invalidate
   an old approval.
 - Provides separate requester and approver permissions, review menus, chatter
@@ -22,9 +22,12 @@ require an external service.
 - Provides a standalone Transaction Guard application menu with Settings,
   My Reviews, and Reviews for approvers.
 
-The addon intentionally does not guard point-of-sale orders, POS-linked
-invoices, refunds/credit notes, down payments, zero or negative values, or
-transactions using unlike currencies or units of measure.
+The addon intentionally does not guard point-of-sale orders or POS-linked
+invoices. POS validates and pays an order in one client-side flow, so it needs
+a dedicated cashier/manager approval interaction rather than the save-and-
+request-review workflow used by backend documents. Refunds/credit notes, down
+payments, zero or negative values, and transactions using unlike currencies or
+units of measure are also outside the scope.
 
 ## Requirements
 
@@ -46,8 +49,9 @@ transactions using unlike currencies or units of measure.
 Open **Transaction Guard → Settings**. Configuration is company-specific:
 
 - Enable Transaction Guard.
-- Set the approval limit in the company currency. A value of `0` disables the
-  amount-limit check.
+- Set the **Sales approval limit** for sales orders and customer invoices.
+- Set the **Purchase approval limit** for purchase orders and vendor bills.
+  A value of `0` disables the corresponding amount-limit check.
 - Set the deviation factor to a value greater than `1` (default `3`).
 - Set the minimum historical sample count from `3` to `50` (default `5`).
 
@@ -88,8 +92,10 @@ python3 odoo-bin -d <test_db> -i ff_transaction_guard \
 ```
 
 Before release, verify installation, upgrade, uninstall, Arabic translation,
-sales and purchase flows, customer and vendor bills, approvals, rejection,
-notifications, permissions, multi-company behavior, and concurrent edits.
+sales and purchase flows, customer and vendor bills, separate sales and
+purchase limits, approvals, rejection, notifications, permissions,
+multi-company behavior, and concurrent edits. POS checkout approval requires a
+separate POS-specific flow and is not enabled by this addon version.
 
 ## License
 

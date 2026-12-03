@@ -23,6 +23,14 @@ class TransactionGuard(models.AbstractModel):
             return 'purchase'
         return 'invoice'
 
+    def _ff_guard_amount_limit(self):
+        """Return the configured limit for this document's business flow."""
+        company = self.company_id.sudo()
+        if self._ff_guard_kind() == 'purchase' or (
+                self._name == 'account.move' and self.move_type == 'in_invoice'):
+            return company.ff_guard_purchase_limit
+        return company.ff_guard_limit
+
     def _ff_guard_applicable(self):
         self.ensure_one()
         if not self.company_id.sudo().ff_guard_enabled:
@@ -78,7 +86,8 @@ class TransactionGuard(models.AbstractModel):
             commercial_reference = self.journal_id.id
             document_date = self.invoice_date
         payload = [self._name, self.id, company.id, self.partner_id.id, self.currency_id.id,
-                   self.amount_total, rows, company.ff_guard_enabled, company.ff_guard_limit,
+                   self.amount_total, rows, company.ff_guard_enabled,
+                   company.ff_guard_limit, company.ff_guard_purchase_limit,
                    company.ff_guard_factor, company.ff_guard_minimum,
                    self.fiscal_position_id.id,
                    payment_term_id, commercial_reference, str(document_date),
@@ -134,12 +143,13 @@ class TransactionGuard(models.AbstractModel):
         if not self._ff_guard_applicable():
             return []
         findings = []
-        if self._name in ('sale.order', 'purchase.order', 'account.move') and company.ff_guard_limit > 0:
+        amount_limit = self._ff_guard_amount_limit()
+        if self._name in ('sale.order', 'purchase.order', 'account.move') and amount_limit > 0:
             date = (self.invoice_date or self.date if self._name == 'account.move'
                     else fields.Date.context_today(self))
             total = abs(self.currency_id._convert(self.amount_total, company.currency_id, company, date))
-            if company.currency_id.compare_amounts(total, company.ff_guard_limit) > 0:
-                findings.append(('limit', _('Document total exceeds the company approval limit.')))
+            if company.currency_id.compare_amounts(total, amount_limit) > 0:
+                findings.append(('limit', _('Document total exceeds the configured approval limit.')))
         for line in self._ff_guard_lines():
             qty = self._ff_guard_qty(line)
             if qty <= 0:

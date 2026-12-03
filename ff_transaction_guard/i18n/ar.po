@@ -93,8 +93,30 @@ msgstr ""
 #. module: ff_transaction_guard
 #. odoo-python
 #: code:addons/ff_transaction_guard/models/guard.py:0
-msgid "Document total exceeds the company approval limit."
-msgstr "إجمالي المستند يتجاوز حد الاعتماد المحدد للشركة."
+msgid "Document total exceeds the configured approval limit."
+msgstr "إجمالي المستند يتجاوز حد الاعتماد المكوّن لهذا النوع من المعاملات."
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_company__ff_guard_limit
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_config_settings__ff_guard_limit
+msgid "Sales approval limit"
+msgstr "حد اعتماد المبيعات"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_company__ff_guard_purchase_limit
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_config_settings__ff_guard_purchase_limit
+msgid "Purchase approval limit"
+msgstr "حد اعتماد المشتريات"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,help:ff_transaction_guard.field_res_company__ff_guard_limit
+msgid "Company currency. Zero disables the sales amount limit."
+msgstr "بعملة الشركة. يؤدي إدخال صفر إلى تعطيل حد مبالغ المبيعات."
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,help:ff_transaction_guard.field_res_company__ff_guard_purchase_limit
+msgid "Company currency. Zero disables the purchase amount limit."
+msgstr "بعملة الشركة. يؤدي إدخال صفر إلى تعطيل حد مبالغ المشتريات."
 
 #. module: ff_transaction_guard
 #. odoo-python
