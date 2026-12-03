@@ -1,0 +1,475 @@
+# Arabic translation for Flous Flow Transaction Guard
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 20.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0?0:n==1?1:n==2?2:n%100>=3&&n%100<=10?"
+"3:n%100>=11&&n%100<=99?4:5);\n"
+
+#. module: ff_transaction_guard
+#: model:ir.ui.menu,name:ff_transaction_guard.menu_transaction_guard_root
+#: model:res.groups.privilege,name:ff_transaction_guard.privilege_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Transaction Guard"
+msgstr "الرقابة على المعاملات"
+
+#. module: ff_transaction_guard
+#: model:ir.actions.act_window,name:ff_transaction_guard.action_transaction_guard_settings
+msgid "Transaction Guard Settings"
+msgstr "إعدادات الرقابة على المعاملات"
+
+#. module: ff_transaction_guard
+#: model:ir.ui.menu,name:ff_transaction_guard.menu_transaction_guard_settings
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: ff_transaction_guard
+#: model:ir.ui.menu,name:ff_transaction_guard.menu_reviews
+#: model:ir.actions.act_window,name:ff_transaction_guard.action_reviews
+msgid "Transaction Reviews"
+msgstr "مراجعات المعاملات"
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.sale_guard_form
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.invoice_guard_form
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.purchase_guard_form
+msgid "Request Review"
+msgstr "طلب مراجعة"
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.sale_guard_form
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.invoice_guard_form
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.purchase_guard_form
+msgid "Create a review request and open it so an approver can approve or reject the document."
+msgstr "ينشئ طلب مراجعة ويفتحه ليتمكن المعتمد من اعتماد المستند أو رفضه."
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.view_review_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.view_review_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.view_review_form
+msgid "Open Document"
+msgstr "فتح المعاملة"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields.selection,name:ff_transaction_guard.selection__ff_transaction_review__state__pending
+msgid "Pending"
+msgstr "قيد المراجعة"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields.selection,name:ff_transaction_guard.selection__ff_transaction_review__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields.selection,name:ff_transaction_guard.selection__ff_transaction_review__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields.selection,name:ff_transaction_guard.selection__ff_transaction_review__state__obsolete
+msgid "Obsolete"
+msgstr "غير صالح"
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+#, python-format
+msgid ""
+"Transaction requires approval. Save it and click Request Review.\n"
+"%s"
+msgstr ""
+"المعاملة تحتاج إلى اعتماد. احفظها واضغط طلب مراجعة.\n"
+"%s"
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+msgid "Document total exceeds the company approval limit."
+msgstr "إجمالي المستند يتجاوز حد الاعتماد المحدد للشركة."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+msgid "Net unit price"
+msgstr "صافي سعر الوحدة"
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+#, python-format
+msgid "%(product)s: unusual %(metric)s (%(value)s)."
+msgstr "%(product)s: قيمة غير معتادة في %(metric)s (%(value)s)."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+msgid "No anomaly or amount limit requiring review was detected."
+msgstr "لم يتم اكتشاف انحراف أو تجاوز حد يتطلب المراجعة."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/review.py:0
+msgid "Transaction approved. You may confirm it."
+msgstr "تم اعتماد المعاملة. يمكنك تأكيدها."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/review.py:0
+msgid "Transaction rejected. Correct it before submitting again."
+msgstr "تم رفض المعاملة. صححها قبل إعادة تقديمها."
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_review__findings
+msgid "Findings"
+msgstr "الملاحظات"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_review__requester_id
+msgid "Requester"
+msgstr "مقدم الطلب"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_review__reviewer_id
+msgid "Reviewer"
+msgstr "المعتمد"
+
+#. module: ff_transaction_guard
+#: model:res.groups,name:ff_transaction_guard.group_approver
+msgid "Approver"
+msgstr "المعتمد"
+
+#. module: ff_transaction_guard
+#: model:ir.ui.menu,name:ff_transaction_guard.menu_my_reviews
+#: model:ir.ui.menu,name:ff_transaction_guard.menu_account_my_reviews
+#: model:ir.actions.act_window,name:ff_transaction_guard.action_my_reviews
+msgid "My Transaction Reviews"
+msgstr "طلبات المراجعة الخاصة بي"
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+msgid ""
+"This transaction was rejected. Correct the document before requesting review "
+"again."
+msgstr "تم رفض المعاملة. صحح المستند قبل طلب المراجعة مرة أخرى."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+msgid "A transaction requires review."
+msgstr "توجد معاملة تحتاج إلى مراجعة."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+msgid "Transaction approval required"
+msgstr "مطلوب اعتماد معاملة"
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+msgid "Review and approve or reject this transaction."
+msgstr "راجع هذه المعاملة ثم اعتمدها أو ارفضها."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/guard.py:0
+msgid "A review has already been submitted for this transaction."
+msgstr "تم تقديم طلب مراجعة لهذه المعاملة بالفعل."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/review.py:0
+msgid "Only transaction approvers may decide a review."
+msgstr "يحق للمعتمدين فقط اتخاذ قرار المراجعة."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/review.py:0
+msgid "Switch to the company of this review."
+msgstr "انتقل إلى الشركة المرتبطة بطلب المراجعة."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/review.py:0
+msgid "This review has already been decided."
+msgstr "تم اتخاذ قرار بشأن طلب المراجعة بالفعل."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/review.py:0
+msgid ""
+"Transaction changed or is no longer pending. Submit a new review if needed."
+msgstr "تم تعديل المعاملة أو لم تعد معلقة. قدم طلب مراجعة جديدًا عند الحاجة."
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/review.py:0
+msgid "The source document no longer exists."
+msgstr "المستند الأصلي لم يعد موجودًا."
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Invoice approval limit"
+msgstr "حد اعتماد الفاتورة"
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Deviation factor"
+msgstr "معامل الانحراف"
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Minimum historical samples"
+msgstr "الحد الأدنى للعينات التاريخية"
+
+#. module: ff_transaction_guard
+#: model:ir.module.module,shortdesc:base.module_ff_transaction_guard
+msgid "Flous Flow Transaction Guard"
+msgstr "الرقابة على معاملات Flous Flow"
+
+#. module: ff_transaction_guard
+#: model:ir.module.module,summary:base.module_ff_transaction_guard
+msgid "Detect unusual sales, customer invoices and vendor bills before confirmation"
+msgstr "اكتشاف معاملات البيع وفواتير العملاء والموردين غير المعتادة قبل التأكيد"
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Check unusual sales, customer invoices and vendor bills."
+msgstr "تحقق من معاملات البيع وفواتير العملاء والموردين غير المعتادة."
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Check unusual sales, customer invoices and vendor bills. Assign approvers from Settings > Users & Companies > Users by granting the Transaction Guard / Approver permission."
+msgstr "تحقق من معاملات البيع وفواتير العملاء والموردين غير المعتادة. حدد المعتمدين من الإعدادات > المستخدمون والشركات > المستخدمون، بمنحهم صلاحية الرقابة على المعاملات / المعتمد."
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Flag quantities or net unit prices at least this many times above or below their rolling median. Must be greater than 1."
+msgstr "يتم تنبيهك عندما تكون الكمية أو صافي سعر الوحدة أعلى أو أقل من الوسيط التاريخي بهذا المعامل. يجب أن يكون أكبر من 1."
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Minimum positive historical observations required before anomaly detection. Allowed range: 3 to 50."
+msgstr "الحد الأدنى للملاحظات التاريخية الموجبة المطلوبة قبل اكتشاف الانحرافات. النطاق المسموح من 3 إلى 50."
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,help:ff_transaction_guard.field_res_company__ff_guard_limit
+#: model:ir.model.fields,help:ff_transaction_guard.field_res_config_settings__ff_guard_limit
+msgid "Company currency. Zero disables the invoice amount limit."
+msgstr "المبلغ بعملة الشركة. يؤدي إدخال صفر إلى تعطيل حد قيمة الفاتورة."
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_config_settings__ff_guard_currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields.selection,name:ff_transaction_guard.selection__ff_transaction_review__document_model__account_move
+msgid "Invoice"
+msgstr "فاتورة"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields.selection,name:ff_transaction_guard.selection__ff_transaction_review__document_model__purchase_order
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields.selection,name:ff_transaction_guard.selection__ff_transaction_review__document_model__sale_order
+msgid "Quotation"
+msgstr "عرض سعر"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_review__document_id
+msgid "Document"
+msgstr "المستند"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_review__document_model
+msgid "Document Model"
+msgstr "نوع المستند"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_review__consumed
+msgid "Consumed"
+msgstr "مستهلك"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_review__fingerprint
+msgid "Fingerprint"
+msgstr "بصمة المستند"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_review__reviewed_at
+msgid "Reviewed At"
+msgstr "تاريخ المراجعة"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_review__risk_signature
+msgid "Risk Signature"
+msgstr "بصمة المخاطر"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_review__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.view_review_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: ff_transaction_guard
+#: model:ir.model,name:ff_transaction_guard.model_ff_transaction_review
+#: code:addons/ff_transaction_guard/models/review.py:0
+msgid "Transaction Review"
+msgstr "مراجعة معاملة"
+
+#. module: ff_transaction_guard
+#: model:ir.model,name:ff_transaction_guard.model_ff_transaction_guard_mixin
+msgid "Transaction guard"
+msgstr "الرقابة على المعاملات"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_account_bank_statement_line__ff_guard_available
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_account_move__ff_guard_available
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_ff_transaction_guard_mixin__ff_guard_available
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_sale_order__ff_guard_available
+msgid "Ff Guard Available"
+msgstr "الرقابة متاحة"
+
+#. module: ff_transaction_guard
+#. odoo-python
+#: code:addons/ff_transaction_guard/models/company.py:0
+msgid ""
+"Set a non-negative limit, a factor greater than one and 3 to 50 samples."
+msgstr "حدد حدًا غير سالب، ومعاملًا أكبر من واحد، وعدد عينات من 3 إلى 50."
+
+#. module: ff_transaction_guard
+#: model:res.groups.privilege,placeholder:ff_transaction_guard.privilege_transaction_guard
+msgid "User"
+msgstr "المستخدم"
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Zero disables the amount limit; company currency."
+msgstr "إدخال صفر يعطل حد القيمة؛ والمبلغ بعملة الشركة."
+
+#. module: ff_transaction_guard
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: ff_transaction_guard
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: ff_transaction_guard
+msgid "Company"
+msgstr "الشركة"
+
+#. module: ff_transaction_guard
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: ff_transaction_guard
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: ff_transaction_guard
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: ff_transaction_guard
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: ff_transaction_guard
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: ff_transaction_guard
+msgid "Followers (Partners)"
+msgstr "المتابعون (جهات الاتصال)"
+
+#. module: ff_transaction_guard
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: ff_transaction_guard
+msgid "ID"
+msgstr "المعرف"
+
+#. module: ff_transaction_guard
+msgid "If checked, new messages require your attention."
+msgstr "عند التفعيل، تتطلب الرسائل الجديدة انتباهك."
+
+#. module: ff_transaction_guard
+msgid "If checked, some messages have a delivery error."
+msgstr "عند التفعيل، توجد مشكلة في تسليم بعض الرسائل."
+
+#. module: ff_transaction_guard
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: ff_transaction_guard
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: ff_transaction_guard
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: ff_transaction_guard
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: ff_transaction_guard
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: ff_transaction_guard
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: ff_transaction_guard
+msgid "Name"
+msgstr "الاسم"
+
+#. module: ff_transaction_guard
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: ff_transaction_guard
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: ff_transaction_guard
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: ff_transaction_guard
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: ff_transaction_guard
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: ff_transaction_guard
+msgid "Sales Order"
+msgstr "أمر بيع"

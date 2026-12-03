@@ -1,0 +1,15 @@
+{
+    'name': 'Flous Flow Transaction Guard',
+    'summary': 'Approval guard for unusual sales, purchases and invoices',
+    'version': '20.0.1.0.2',
+    'category': 'Operations/Approvals',
+    'author': 'Flous Flow',
+    'website': 'https://flousflow.com',
+    'license': 'LGPL-3',
+    'images': ['static/description/icon.png'],
+    'depends': ['base_setup', 'sale_management', 'purchase', 'account', 'mail'],
+    'data': ['security/groups.xml', 'security/ir.access.csv',
+             'views/review_views.xml', 'views/document_views.xml', 'views/settings_views.xml'],
+    'installable': True,
+    'application': True,
+}

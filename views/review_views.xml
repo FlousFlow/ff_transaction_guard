@@ -1,0 +1,57 @@
+<odoo>
+    <record id="view_review_list" model="ir.ui.view">
+        <field name="name">ff.transaction.review.list</field>
+        <field name="model">ff.transaction.review</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-warning="state == 'pending'" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'">
+                <field name="name"/><field name="document_model"/><field name="company_id" groups="base.group_multi_company"/>
+                <field name="requester_id"/><field name="create_date"/><field name="state" widget="badge"/>
+                <field name="reviewer_id"/><field name="reviewed_at"/><field name="consumed"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_review_form" model="ir.ui.view">
+        <field name="name">ff.transaction.review.form</field>
+        <field name="model">ff.transaction.review</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight" groups="ff_transaction_guard.group_approver" invisible="state != 'pending'"/>
+                    <button name="action_reject" type="object" string="Reject" groups="ff_transaction_guard.group_approver" invisible="state != 'pending'"/>
+                    <button name="action_open_document" type="object" string="Open Document"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group><group><field name="name"/><field name="document_model"/><field name="company_id"/><field name="requester_id"/></group>
+                    <group><field name="reviewer_id"/><field name="reviewed_at"/><field name="consumed"/></group></group>
+                    <group><field name="findings" nolabel="1"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_review_search" model="ir.ui.view">
+        <field name="name">ff.transaction.review.search</field><field name="model">ff.transaction.review</field>
+        <field name="arch" type="xml"><search>
+            <field name="name"/><field name="requester_id"/><field name="reviewer_id"/>
+            <filter name="pending" string="Pending" domain="[('state','=','pending')]"/>
+            <filter name="approved" string="Approved" domain="[('state','=','approved')]"/>
+            <filter name="rejected" string="Rejected" domain="[('state','=','rejected')]"/>
+            <group><filter name="by_state" string="Status" context="{'group_by':'state'}"/>
+            <filter name="by_requester" string="Requester" context="{'group_by':'requester_id'}"/></group>
+        </search></field>
+    </record>
+    <record id="action_reviews" model="ir.actions.act_window">
+        <field name="name">Transaction Reviews</field><field name="res_model">ff.transaction.review</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="action_my_reviews" model="ir.actions.act_window">
+        <field name="name">My Transaction Reviews</field><field name="res_model">ff.transaction.review</field>
+        <field name="view_mode">list,form</field><field name="domain">[('requester_id','=',uid)]</field>
+    </record>
+    <menuitem id="menu_transaction_guard_root" name="Transaction Guard" action="action_my_reviews" sequence="35"
+              web_icon="ff_transaction_guard,static/description/icon.png"/>
+    <menuitem id="menu_my_reviews" name="My Transaction Reviews" action="action_my_reviews"
+              parent="menu_transaction_guard_root" sequence="10"/>
+    <menuitem id="menu_reviews" name="Transaction Reviews" action="action_reviews"
+              parent="menu_transaction_guard_root" sequence="20" groups="ff_transaction_guard.group_approver"/>
+</odoo>

@@ -1,0 +1,30 @@
+from math import isfinite
+
+from odoo import api, fields, models, _
+from odoo.exceptions import ValidationError
+
+class ResCompany(models.Model):
+    _inherit = 'res.company'
+
+    ff_guard_enabled = fields.Boolean(string='Transaction Guard', default=False)
+    ff_guard_limit = fields.Monetary(string='Invoice approval limit', currency_field='currency_id',
+                                     help='Company currency. Zero disables the invoice amount limit.')
+    ff_guard_factor = fields.Float(string='Deviation factor', default=3.0)
+    ff_guard_minimum = fields.Integer(string='Minimum historical samples', default=5)
+
+    @api.constrains('ff_guard_limit', 'ff_guard_factor', 'ff_guard_minimum')
+    def _check_ff_guard_policy(self):
+        for company in self:
+            if not isfinite(company.ff_guard_limit) or not isfinite(company.ff_guard_factor) or company.ff_guard_limit < 0 or company.ff_guard_factor <= 1 or not 3 <= company.ff_guard_minimum <= 50:
+                raise ValidationError(_('Set a non-negative limit, a factor greater than one and 3 to 50 samples.'))
+
+class ResConfigSettings(models.TransientModel):
+    _inherit = 'res.config.settings'
+
+    ff_guard_enabled = fields.Boolean(related='company_id.ff_guard_enabled', readonly=False)
+    ff_guard_limit = fields.Monetary(related='company_id.ff_guard_limit', readonly=False, currency_field='ff_guard_currency_id')
+    ff_guard_factor = fields.Float(related='company_id.ff_guard_factor', readonly=False)
+    ff_guard_minimum = fields.Integer(related='company_id.ff_guard_minimum', readonly=False)
+    ff_guard_currency_id = fields.Many2one(
+        'res.currency', related='company_id.currency_id', readonly=True, string='Guard currency'
+    )
