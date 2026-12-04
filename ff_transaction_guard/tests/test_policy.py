@@ -54,3 +54,15 @@ class TestPolicy(TransactionCase):
         self.assertEqual(anomaly(100, [1000] * 5), (1000, 5))
     def test_outlier_resistance(self):
         self.assertEqual(anomaly(10000, [1000, 1000, 1000, 1000, 100000]), (1000, 5))
+
+    def test_quantity_and_price_can_be_enabled_independently(self):
+        company = self.env.company
+        company.ff_guard_enabled = True
+        company.ff_guard_check_quantity = False
+        company.ff_guard_check_price = True
+        company.ff_guard_quantity_factor = 2.0
+        company.ff_guard_price_factor = 4.0
+        self.assertFalse(company.ff_guard_check_quantity)
+        self.assertTrue(company.ff_guard_check_price)
+        self.assertEqual(company.ff_guard_quantity_factor, 2.0)
+        self.assertEqual(company.ff_guard_price_factor, 4.0)

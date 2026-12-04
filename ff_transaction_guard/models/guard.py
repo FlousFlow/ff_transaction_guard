@@ -88,7 +88,9 @@ class TransactionGuard(models.AbstractModel):
         payload = [self._name, self.id, company.id, self.partner_id.id, self.currency_id.id,
                    self.amount_total, rows, company.ff_guard_enabled,
                    company.ff_guard_limit, company.ff_guard_purchase_limit,
-                   company.ff_guard_factor, company.ff_guard_minimum,
+                   company.ff_guard_check_quantity, company.ff_guard_check_price,
+                   company.ff_guard_quantity_factor, company.ff_guard_price_factor,
+                   company.ff_guard_minimum,
                    self.fiscal_position_id.id,
                    payment_term_id, commercial_reference, str(document_date),
                    None if kind in ('sale', 'purchase') else str(self.date)]
@@ -155,11 +157,16 @@ class TransactionGuard(models.AbstractModel):
             if qty <= 0:
                 continue
             quantities, prices = self._ff_guard_history(line)
-            for key, label, value, samples in [
-                ('qty', _('Quantity'), qty, quantities),
-                ('price', _('Net unit price'), line.price_subtotal / qty, prices),
-            ]:
-                hit = anomaly(value, samples, company.ff_guard_minimum, company.ff_guard_factor)
+            checks = [
+                ('qty', _('Quantity'), qty, quantities,
+                 company.ff_guard_check_quantity, company.ff_guard_quantity_factor),
+                ('price', _('Net unit price'), line.price_subtotal / qty, prices,
+                 company.ff_guard_check_price, company.ff_guard_price_factor),
+            ]
+            for key, label, value, samples, enabled, factor in checks:
+                if not enabled:
+                    continue
+                hit = anomaly(value, samples, company.ff_guard_minimum, factor)
                 if hit:
                     # Keep historical benchmarks private from ordinary sales users.
                     findings.append((f'{line.id}:{key}', _('%(product)s: unusual %(metric)s (%(value)s).',

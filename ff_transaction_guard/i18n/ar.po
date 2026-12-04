@@ -131,6 +131,58 @@ msgid "Maximum total for purchase orders and vendor bills before review. Zero di
 msgstr "الحد الأقصى لإجمالي أوامر الشراء وفواتير الموردين قبل المراجعة. يؤدي إدخال صفر إلى تعطيل حد المشتريات؛ والقيمة بعملة الشركة."
 
 #. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_company__ff_guard_check_quantity
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_config_settings__ff_guard_check_quantity
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Check quantity deviations"
+msgstr "فحص انحرافات الكمية"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,help:ff_transaction_guard.field_res_company__ff_guard_check_quantity
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Enable or disable historical quantity checks for product lines."
+msgstr "تفعيل أو إيقاف فحص كميات المنتجات مقارنة بسجلها التاريخي."
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_company__ff_guard_check_price
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_config_settings__ff_guard_check_price
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Check price deviations"
+msgstr "فحص انحرافات السعر"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,help:ff_transaction_guard.field_res_company__ff_guard_check_price
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Enable or disable historical net unit price checks for product lines."
+msgstr "تفعيل أو إيقاف فحص صافي أسعار وحدات المنتجات مقارنة بسجلها التاريخي."
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_company__ff_guard_quantity_factor
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_config_settings__ff_guard_quantity_factor
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Quantity deviation factor"
+msgstr "معامل انحراف الكمية"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,help:ff_transaction_guard.field_res_company__ff_guard_quantity_factor
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Flag a quantity when it is at least this many times above or below its rolling median. Must be greater than 1."
+msgstr "اعتبر الكمية منحرفة إذا زادت أو قلت عن وسيطها التاريخي بهذا المعامل أو أكثر. يجب أن يكون أكبر من 1."
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_company__ff_guard_price_factor
+#: model:ir.model.fields,field_description:ff_transaction_guard.field_res_config_settings__ff_guard_price_factor
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Price deviation factor"
+msgstr "معامل انحراف السعر"
+
+#. module: ff_transaction_guard
+#: model:ir.model.fields,help:ff_transaction_guard.field_res_company__ff_guard_price_factor
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Flag a net unit price when it is at least this many times above or below its rolling median. Must be greater than 1."
+msgstr "اعتبر صافي سعر الوحدة منحرفًا إذا زاد أو قل عن وسيطه التاريخي بهذا المعامل أو أكثر. يجب أن يكون أكبر من 1."
+
+#. module: ff_transaction_guard
 #. odoo-python
 #: code:addons/ff_transaction_guard/models/guard.py:0
 msgid "Quantity"

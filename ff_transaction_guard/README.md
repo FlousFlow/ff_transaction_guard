@@ -14,6 +14,8 @@ require an external service.
   measure.
 - Applies separate company-currency approval limits to sales/customer invoices
   and purchases/vendor bills.
+- Lets each company enable quantity and net unit price checks independently,
+  with a separate deviation factor for each metric.
 - Creates an approval snapshot so changes to a document or policy invalidate
   an old approval.
 - Provides separate requester and approver permissions, review menus, chatter
@@ -53,6 +55,8 @@ Open **Transaction Guard → Settings**. Configuration is company-specific:
 - Set the **Purchase approval limit** for purchase orders and vendor bills.
   A value of `0` disables the corresponding amount-limit check.
 - Set the deviation factor to a value greater than `1` (default `3`).
+- Enable quantity checks, price checks, or both. Each check has its own factor
+  (default `3`) to define how far a value may differ from its historical median.
 - Set the minimum historical sample count from `3` to `50` (default `5`).
 
 The settings page explains the effect of each value. Invalid values are

@@ -1,7 +1,7 @@
 {
     'name': 'Flous Flow Transaction Guard',
     'summary': 'Approval guard for unusual sales, purchases and invoices',
-    'version': '20.0.1.0.3',
+    'version': '20.0.1.0.4',
     'category': 'Operations/Approvals',
     'author': 'Flous Flow',
     'website': 'https://flousflow.com',
