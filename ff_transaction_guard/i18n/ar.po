@@ -99,12 +99,14 @@ msgstr "إجمالي المستند يتجاوز حد الاعتماد المك�
 #. module: ff_transaction_guard
 #: model:ir.model.fields,field_description:ff_transaction_guard.field_res_company__ff_guard_limit
 #: model:ir.model.fields,field_description:ff_transaction_guard.field_res_config_settings__ff_guard_limit
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
 msgid "Sales approval limit"
 msgstr "حد اعتماد المبيعات"
 
 #. module: ff_transaction_guard
 #: model:ir.model.fields,field_description:ff_transaction_guard.field_res_company__ff_guard_purchase_limit
 #: model:ir.model.fields,field_description:ff_transaction_guard.field_res_config_settings__ff_guard_purchase_limit
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
 msgid "Purchase approval limit"
 msgstr "حد اعتماد المشتريات"
 
@@ -117,6 +119,16 @@ msgstr "بعملة الشركة. يؤدي إدخال صفر إلى تعطيل ح
 #: model:ir.model.fields,help:ff_transaction_guard.field_res_company__ff_guard_purchase_limit
 msgid "Company currency. Zero disables the purchase amount limit."
 msgstr "بعملة الشركة. يؤدي إدخال صفر إلى تعطيل حد مبالغ المشتريات."
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Maximum total for sales orders and customer invoices before review. Zero disables this sales limit; the value is in company currency."
+msgstr "الحد الأقصى لإجمالي أوامر البيع وفواتير العملاء قبل المراجعة. يؤدي إدخال صفر إلى تعطيل حد المبيعات؛ والقيمة بعملة الشركة."
+
+#. module: ff_transaction_guard
+#: model_terms:ir.ui.view,arch_db:ff_transaction_guard.settings_guard
+msgid "Maximum total for purchase orders and vendor bills before review. Zero disables this purchase limit; the value is in company currency."
+msgstr "الحد الأقصى لإجمالي أوامر الشراء وفواتير الموردين قبل المراجعة. يؤدي إدخال صفر إلى تعطيل حد المشتريات؛ والقيمة بعملة الشركة."
 
 #. module: ff_transaction_guard
 #. odoo-python
